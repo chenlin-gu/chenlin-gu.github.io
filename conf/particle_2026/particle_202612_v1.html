@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop on Stochastic Interacting Particle Systems · Tsinghua 2026</title>
+    <style>
+        /* ---------- 基础样式 ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            line-height: 1.6;
+            color: #1e1e1e;
+            background: #fafafa;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+            padding: 2.5rem 3rem;
+        }
+
+        /* ---------- 页眉 ---------- */
+        .page-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.8rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 2px solid #660874;
+        }
+
+        .header-left h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+            color: #1e1e1e;
+            margin-bottom: 0.35rem;
+        }
+
+        .header-left .subhead {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo-placeholder {
+            width: 100px;
+            height: 60px;
+            background: #f0f0f0;
+            border: 2px dashed #bbb;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: #888;
+            text-align: center;
+            padding: 0.25rem;
+            line-height: 1.3;
+        }
+
+        /* ---------- 导航 ---------- */
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem 1.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .nav a {
+            color: #660874;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.15s;
+        }
+
+        .nav a:hover {
+            border-bottom-color: #660874;
+        }
+
+        /* ---------- 海报占位区 ---------- */
+        .poster-section {
+            margin-bottom: 2.2rem;
+        }
+
+        .poster-placeholder {
+            width: 100%;
+            max-width: 720px;
+            height: 260px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f7f5fa 0%, #f0ebf5 100%);
+            border: 2px dashed #c4b5d4;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #8a7a9a;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .poster-placeholder:hover {
+            background: linear-gradient(135deg, #f0ebf5 0%, #e8dff0 100%);
+        }
+
+        .poster-placeholder .icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.4rem;
+            opacity: 0.55;
+        }
+
+        .poster-placeholder small {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-top: 0.3rem;
+        }
+
+        /* ---------- 通用区块 ---------- */
+        section {
+            margin-bottom: 2.4rem;
+        }
+
+        section h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e1e1e;
+            margin-bottom: 1rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 1px solid #e8e8e8;
+            letter-spacing: 0.02em;
+        }
+
+        section h2 .accent {
+            color: #660874;
+        }
+
+        /* 信息网格 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.8rem 2rem;
+            font-size: 0.95rem;
+        }
+
+        .info-grid dt {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .info-grid dd {
+            color: #444;
+            margin-bottom: 0.4rem;
+        }
+
+        /* ---------- 组织者 ---------- */
+        .organizer-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 2rem;
+            font-size: 0.95rem;
+        }
+
+        .organizer-list .name {
+            font-weight: 400;
+            color: #2c2c2c;
+        }
+
+        .organizer-list .name .cn {
+            color: #777;
+            font-size: 0.85em;
+            margin-left: 0.3rem;
+        }
+
+        /* ---------- 报告人卡片 ---------- */
+        .speakers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 0.65rem;
+        }
+
+        .speaker-card {
+            display: flex;
+            flex-direction: column;
+            padding: 0.6rem 0.9rem;
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #efefef;
+            transition: background 0.15s, border-color 0.15s, transform 0.1s;
+        }
+
+        .speaker-card:hover {
+            background: #f5f0f8;
+            border-color: #d4c4e0;
+            transform: translateY(-1px);
+        }
+
+        .speaker-name {
+            font-weight: 500;
+            font-size: 0.92rem;
+            color: #1e1e1e;
+        }
+
+        .speaker-name .cn {
+            color: #777;
+            font-weight: 400;
+            font-size: 0.85em;
+            margin-left: 0.3rem;
+        }
+
+        .speaker-affil {
+            font-size: 0.72rem;
+            color: #8a6fa0;
+            margin-top: 0.15rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        /* ---------- 日程表格 ---------- */
+        .schedule-table-wrap {
+            overflow-x: auto;
+            margin-top: 0.2rem;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            min-width: 680px;
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            border: 1px solid #ececec;
+            padding: 0.55rem 0.7rem;
+            vertical-align: top;
+            text-align: center; /* 所有单元格文字居中 */
+        }
+
+        .schedule-table thead th {
+            background: #660874;
+            color: white;
+            font-weight: 600;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+            padding: 0.65rem 0.7rem;
+            border-color: #52095c;
+        }
+
+        .schedule-table thead th:first-child {
+            background: #52095c;
+            width: 120px;
+            min-width: 100px;
+        }
+
+        .schedule-table .time-col {
+            font-weight: 500;
+            color: #660874;
+            font-size: 0.76rem;
+            white-space: nowrap;
+            background: #faf7fc;
+            border-color: #ececec;
+            text-align: center; /* 时间列居中 */
+        }
+
+        .schedule-table .break-row td {
+            background: #f9f9f9;
+            color: #aaa;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .schedule-table .break-row .time-col {
+            background: #f3f0f5;
+            color: #b8a6c4;
+        }
+
+        .schedule-table .discussion {
+            color: #9a7fae;
+            font-style: italic;
+        }
+
+        .schedule-table .free-discussion-cell {
+            background: #f7f3fb;
+            color: #660874;
+            font-style: italic;
+            vertical-align: middle;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .schedule-table .empty-cell {
+            color: #ddd;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .schedule-table .cn {
+            font-size: 1em;
+        }
+
+        .schedule-table .sub-talk {
+            display: block;
+            font-size: 0.78rem;
+            color: #555;
+            text-align: center;
+        }
+
+        .schedule-table .sub-talk .sub-time {
+            color: #999;
+            font-size: 0.7rem;
+            margin-right: 0.2rem;
+        }
+
+        .schedule-note {
+            font-size: 0.78rem;
+            color: #999;
+            margin-top: 0.8rem;
+            text-align: center;
+        }
+
+        /* ---------- 酒店 / 支持 ---------- */
+        .support-note {
+            font-size: 0.92rem;
+            color: #444;
+            background: #f8f6fb;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            border-left: 3px solid #660874;
+        }
+
+        /* ---------- 页脚 ---------- */
+        .page-footer {
+            margin-top: 2.8rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .footer-logos {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .footer-logos .logo-placeholder {
+            width: 80px;
+            height: 40px;
+            font-size: 0.6rem;
+        }
+
+        /* ---------- 响应式 ---------- */
+        @media (max-width: 680px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .container {
+                padding: 1.5rem 1.2rem;
+            }
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .header-left h1 {
+                font-size: 1.45rem;
+            }
+            .header-right {
+                align-self: flex-start;
+            }
+            .poster-placeholder {
+                height: 180px;
+            }
+            .speakers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+            .schedule-table {
+                font-size: 0.72rem;
+                min-width: 600px;
+            }
+            .schedule-table th,
+            .schedule-table td {
+                padding: 0.35rem 0.45rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ========== 页眉 ========== -->
+        <header class="page-header">
+            <div class="header-left">
+                <h1>Workshop on Stochastic<br>Interacting Particle Systems</h1>
+                <div class="subhead">December 10–13, 2026 · Tsinghua University, Beijing</div>
+            </div>
+            <div class="header-right">
+                <div class="logo-placeholder" title="Tsinghua University" style="border:none; background:none;width:300px; height:80px;">
+    			<img src="logo/YMSC.png" alt="Tsinghua University" style="max-width:100%; max-height:100%; object-fit:contain;">
+		</div>
+		<div class="logo-placeholder" title="Sponsor" style="border:none; background:none;width:160px; height:80px;">
+    			<img src="logo/BIMSA.png" alt="Sponsor" style="max-width:100%; max-height:100%; object-fit:contain;">
+		</div>
+            </div>
+        </header>
+
+        <!-- ========== 导航 ========== -->
+        <nav class="nav">
+            <a href="#about">About</a>
+            <a href="#organizers">Organizers</a>
+            <a href="#speakers">Speakers</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#venue">Venue</a>
+            <a href="#hotel">Hotel</a>
+            <a href="#support">Support</a>
+        </nav>
+
+        <!-- ========== 海报占位区 ========== -->
+        </section><section id="poster" style="margin-bottom:2.4rem;">
+    <img src="conf/wave.png" alt="Workshop on Stochastic Interacting Particle Systems — poster"
+         style="display:block; max-width:700px; width:100%; height:auto; margin:0 auto;
+                border-radius:14px; box-shadow:0 14px 44px rgba(56,8,66,0.32), 0 2px 10px rgba(0,0,0,0.12);">
+</section>
+
+        <!-- ========== 基本信息 ========== -->
+        <section id="about">
+            <h2>Workshop Information</h2>
+            <dl class="info-grid">
+                <div>
+                    <dt>Date</dt>
+                    <dd>December 10–13, 2026</dd>
+                </div>
+                <div>
+                    <dt>Venue / Address</dt>
+                    <dd>
+                        Room C548, Shuangqing Complex Building,<br>
+                        Tsinghua University, Beijing<br>
+                        北京清华大学双清综合楼C548
+                    </dd>
+                </div>
+                <div>
+                    <dt>Format</dt>
+                    <dd>In-person workshop</dd>
+                </div>
+                <div>
+                    <dt>Language</dt>
+                    <dd>English</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- ========== 组织者 ========== -->
+        <section id="organizers">
+            <h2>Organizers</h2>
+            <div class="organizer-list">
+                <span class="name">Tadahisa Funaki <span class="cn">舟木 直久</span></span>
+                <span class="name">Chenlin Gu <span class="cn">顾陈琳</span></span>
+                <span class="name">Shuo Qin <span class="cn">秦硕</span></span>
+                <span class="name">Fan Yang <span class="cn">杨帆</span></span>
+            </div>
+        </section>
+
+        <!-- ========== 报告人 ========== -->
+        <section id="speakers">
+            <h2>Speakers</h2>
+            <div class="speakers-grid">
+                <div class="speaker-card">
+                    <span class="speaker-name">Eldon Barros</span>
+                    <span class="speaker-affil" title="Instituto Nacional de Matemática Pura e Aplicada">IMPA</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Zhenhao Cai <span class="cn">蔡振豪</span></span>
+                    <span class="speaker-affil" title="Weizmann Institute of Science">Weizmann</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Eric Cator</span>
+                    <span class="speaker-affil" title="Radboud University">Radboud</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Wenxuan Chen <span class="cn">陈文轩</span></span>
+                    <span class="speaker-affil" title="Ningbo University of Technology">NBUT</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Xuanrui Feng <span class="cn">冯宣瑞</span></span>
+                    <span class="speaker-affil" title="Peking University">PKU</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Boliang Fu <span class="cn">傅镈良</span></span>
+                    <span class="speaker-affil" title="Beijing Institute of Mathematical Sciences and Applications">BIMSA</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Zimo Hao <span class="cn">郝子墨</span></span>
+                    <span class="speaker-affil" title="Beijing Institute of Technology">BIT</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Kohei Hayashi <span class="cn">林 晃平</span></span>
+                    <span class="speaker-affil" title="Osaka University">Osaka</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Wei Hong <span class="cn">洪伟</span></span>
+                    <span class="speaker-affil" title="Jiangsu Normal University">JSNU</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Xingjian Hu <span class="cn">胡行健</span></span>
+                    <span class="speaker-affil" title="Fudan University">Fudan</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Ning Jiang <span class="cn">江宁</span></span>
+                    <span class="speaker-affil" title="Wuhan University">WHU</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Shihu Li <span class="cn">李石虎</span></span>
+                    <span class="speaker-affil" title="Jiangsu Normal University">JSNU</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Yutao Liang <span class="cn">梁渝涛</span></span>
+                    <span class="speaker-affil" title="Academy of Mathematics and Systems Science, CAS">AMSS</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Rongli Mo <span class="cn">莫荣丽</span></span>
+                    <span class="speaker-affil" title="Wuhan University">WHU</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Yukio Nagahata <span class="cn">永幡 幸生</span></span>
+                    <span class="speaker-affil" title="Niigata University">Niigata</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Ryoichiro Noda <span class="cn">野田 涼一郎</span></span>
+                    <span class="speaker-affil" title="Waseda University">Waseda</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Hayate Suda <span class="cn">須田 颯</span></span>
+                    <span class="speaker-affil" title="Tohoku University">Tohoku</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Chengshi Wang <span class="cn">王诚石</span></span>
+                    <span class="speaker-affil" title="Fudan University">Fudan</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Wei Wu <span class="cn">吴炜</span></span>
+                    <span class="speaker-affil" title="NYU Shanghai">NYU Shanghai</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Bin Xie <span class="cn">谢宾</span></span>
+                    <span class="speaker-affil" title="Shinshu University">Shinshu</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Weijun Xu <span class="cn">许惟钧</span></span>
+                    <span class="speaker-affil" title="Westlake University">Westlake</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Linzhi Yang <span class="cn">杨林直</span></span>
+                    <span class="speaker-affil" title="Tsinghua University">Tsinghua</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Xing Zeng <span class="cn">曾行</span></span>
+                    <span class="speaker-affil" title="Beijing Institute of Mathematical Sciences and Applications">BIMSA</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Jingxuan Zhang <span class="cn">张景宣</span></span>
+                    <span class="speaker-affil" title="Tsinghua University">Tsinghua</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Qi Zhang <span class="cn">张琦</span></span>
+                    <span class="speaker-affil" title="Beijing Institute of Mathematical Sciences and Applications">BIMSA</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Linjie Zhao <span class="cn">赵林杰</span></span>
+                    <span class="speaker-affil" title="Huazhong University of Science and Technology">HUST</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Xianliang Zhao <span class="cn">赵显亮</span></span>
+                    <span class="speaker-affil" title="Peking University">PKU</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Wenhao Zhao <span class="cn">赵文浩</span></span>
+                    <span class="speaker-affil" title="École Polytechnique Fédérale de Lausanne">EPFL</span>
+                </div>
+                <div class="speaker-card">
+                    <span class="speaker-name">Shuhan Zhou <span class="cn">周书涵</span></span>
+                    <span class="speaker-affil" title="Peking University">PKU</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 日程 ========== -->
+        <section id="schedule">
+            <h2>Schedule</h2>
+            <div class="schedule-table-wrap">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Thu · Dec 10</th>
+                            <th>Fri · Dec 11</th>
+                            <th>Sat · Dec 12</th>
+                            <th>Sun · Dec 13</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-col">09:00–09:40</td>
+                            <td>江宁</td>
+                            <td>许惟钧</td>
+                            <td>赵林杰</td>
+                            <td>吴炜</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">09:40–10:20</td>
+                            <td>須田 颯</td>
+                            <td>Eric Cator</td>
+                            <td>陈文轩</td>
+                            <td>蔡振豪</td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="time-col">10:20–10:50</td>
+                            <td>Tea Break</td>
+                            <td>Tea Break</td>
+                            <td>Tea Break</td>
+                            <td>Tea Break</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">10:50–11:30</td>
+                            <td>赵显亮</td>
+                            <td>林 晃平</td>
+                            <td>永幡 幸生</td>
+                            <td>
+                                <span class="sub-talk"><span class="sub-time">10:50–11:10</span> 曾行</span>
+                                <span class="sub-talk"><span class="sub-time">11:10–11:30</span> 傅镈良</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">11:30–12:10</td>
+                            <td>洪伟</td>
+                            <td>张景宣</td>
+                            <td>张琦</td>
+                            <td>
+                                <span class="sub-talk"><span class="sub-time">11:30–11:50</span> 胡行健</span>
+                                <span class="sub-talk"><span class="sub-time">11:50–12:10</span> 赵文浩</span>
+                            </td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="time-col">12:10–14:00</td>
+                            <td>Lunch</td>
+                            <td>Lunch</td>
+                            <td>Lunch</td>
+                            <td>Lunch</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">14:00–14:40</td>
+                            <td>李石虎</td>
+                            <td rowspan="7" class="free-discussion-cell">Free Discussion</td>
+                            <td>谢宾</td>
+                            <td rowspan="7" class="free-discussion-cell">Free Discussion</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">14:40–15:20</td>
+                            <td>郝子墨</td>
+                            <td>野田 涼一郎</td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="time-col">15:20–16:00</td>
+                            <td>Tea Break</td>
+                            <td>Tea Break</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">16:00–16:20</td>
+                            <td>王诚石</td>
+                            <td>冯宣瑞</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">16:20–16:40</td>
+                            <td>梁渝涛</td>
+                            <td>周书涵</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">16:40–17:00</td>
+                            <td>杨林直</td>
+                            <td>莫荣丽</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">17:00–17:20</td>
+                            <td class="empty-cell">—</td>
+                            <td>Eldon Barros</td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="time-col">18:00–20:00</td>
+                            <td>Banquet</td>
+                            <td class="empty-cell">—</td>
+                            <td class="empty-cell">—</td>
+                            <td class="empty-cell">—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="schedule-note">All talks are held in Room C548, Shuangqing Complex Building. Schedule is subject to minor updates.</p>
+        </section>
+
+        <!-- ========== 地点与交通 ========== -->
+        <section id="venue">
+            <h2>Venue &amp; Travel</h2>
+            <dl class="info-grid" style="margin-bottom: 0.8rem;">
+                <div>
+                    <dt>Nearest Subway</dt>
+                    <dd>Line 15 — Qinghuadongluxikou Station <span class="cn">清华东路西口站</span><br>
+                        (approx. 1 km from the venue)</dd>
+                </div>
+            </dl>
+            <p style="font-size:0.9rem; color:#555; margin-top:0.5rem;">
+                Taxi / ride-hailing: please use the venue name listed under “Workshop Information.”
+                Campus access policies may apply; please carry your passport or ID and contact the organizers
+                if you need a visitor pass.
+            </p>
+        </section>
+
+        <!-- ========== 酒店 ========== -->
+        <section id="hotel">
+            <h2>Hotel</h2>
+            <p style="font-size:0.95rem;">
+                <strong>TRUE GO Hotel (Beijing Xueqing Road Agricultural University Branch)</strong><br>
+                秋果酒店（北京学清路农业大学店）
+            </p>
+            <p style="font-size:0.85rem; color:#666; margin-top:0.3rem;">
+                Participants are responsible for their own accommodation. Please book early; the hotel is within walking distance / a short taxi ride from the venue.
+            </p>
+        </section>
+
+        <!-- ========== 支持 ========== -->
+        <section id="support">
+            <h2>Support</h2>
+            <div class="support-note">
+                Supported by the National Key R&amp;D Program of China (No. 2023YFA1010400).
+            </div>
+        </section>
+
+        <!-- ========== 页脚 ========== -->
+        <footer class="page-footer">
+            <div>© 2026 Workshop on Stochastic Interacting Particle Systems · Tsinghua University</div>
+        </footer>
+
+    </div>
+</body>
+</html>
